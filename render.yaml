@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: hirelens-api
+    runtime: docker
+    rootDir: api
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: HireLens AI
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 1440
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hirelens-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: hirelens-redis
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: https://your-frontend.vercel.app
+
+  - type: redis
+    name: hirelens-redis
+    plan: free
+    maxmemoryPolicy: allkeys-lru
+
+databases:
+  - name: hirelens-postgres
+    plan: free
