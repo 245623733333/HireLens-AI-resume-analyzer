@@ -2,38 +2,108 @@ from __future__ import annotations
 
 import json
 import re
-from collections import Counter
 
 
 SKILL_LIBRARY = {
     "python", "fastapi", "django", "flask", "javascript", "typescript", "react", "redux", "tailwind",
-    "node.js", "express", "postgresql", "mysql", "mongodb", "redis", "docker", "kubernetes",
-    "aws", "azure", "gcp", "ci/cd", "github actions", "linux", "rest api", "graphql", "jwt",
-    "oauth", "sql", "nosql", "machine learning", "deep learning", "nlp", "llm", "rag",
-    "embeddings", "vector search", "pandas", "numpy", "scikit-learn", "pytorch", "tensorflow",
-    "pytest", "unit testing", "microservices", "system design", "data structures", "algorithms",
+    "html", "css", "node.js", "express", "postgresql", "mysql", "mongodb", "sqlite", "sqlalchemy",
+    "pydantic", "redis", "docker", "kubernetes", "aws", "azure", "gcp", "ci/cd", "github actions",
+    "git", "github", "linux", "rest api", "api design", "graphql", "jwt", "oauth", "sql", "nosql",
+    "frontend", "backend", "full-stack", "database design", "deployment", "debugging", "testing",
+    "clean code", "documentation", "code review", "agile", "scrum", "machine learning",
+    "deep learning", "computer vision", "nlp", "llm", "rag", "embeddings", "vector search",
+    "pandas", "numpy", "scikit-learn", "pytorch", "tensorflow", "pytest", "unit testing",
+    "microservices", "system design", "data structures", "algorithms",
+}
+
+SKILL_ALIASES = {
+    "front end": "frontend",
+    "front-end": "frontend",
+    "frontend development": "frontend",
+    "user-facing": "frontend",
+    "ui": "frontend",
+    "back end": "backend",
+    "back-end": "backend",
+    "backend development": "backend",
+    "server-side": "backend",
+    "full stack": "full-stack",
+    "full-stack development": "full-stack",
+    "apis": "rest api",
+    "api": "rest api",
+    "rest": "rest api",
+    "services": "backend",
+    "databases": "database design",
+    "data storage": "database design",
+    "data retrieval": "database design",
+    "dbms": "database design",
+    "deploy": "deployment",
+    "deployed": "deployment",
+    "maintenance": "deployment",
+    "debug": "debugging",
+    "well-documented": "documentation",
+    "well documented": "documentation",
+    "maintainable": "clean code",
+    "team environment": "agile",
+    "collaborative": "agile",
+    "reviews": "code review",
+    "react.js": "react",
+    "nodejs": "node.js",
+    "node": "node.js",
+    "jwt authentication": "jwt",
+    "role-based access control": "jwt",
+    "pymongo": "mongodb",
+    "motor": "mongodb",
+    "vite": "react",
 }
 
 STOPWORDS = {
     "and", "the", "with", "for", "from", "that", "this", "will", "your", "you", "are", "our",
     "have", "has", "using", "use", "into", "build", "work", "team", "role", "experience",
+    "develop", "implement", "maintain", "design", "manage", "collaborate", "write", "perform",
+    "participate", "stay", "assist", "troubleshoot", "resolve", "candidates", "should",
+    "possess", "strong", "understanding", "common", "expected", "ability", "effectively",
 }
 
 
 def _tokens(text: str) -> list[str]:
-    return re.findall(r"[a-zA-Z][a-zA-Z+#./-]{1,}", text.lower())
+    return re.findall(r"[a-zA-Z][a-zA-Z+#-]{1,}", normalize_text(text))
+
+
+def normalize_text(text: str) -> str:
+    normalized = text.lower()
+    normalized = normalized.replace("react.js", "react")
+    normalized = normalized.replace("node.js", "nodejs")
+    normalized = normalized.replace("fullstack", "full stack")
+    normalized = re.sub(r"[/_]", " ", normalized)
+    normalized = re.sub(r"[^\w+#.-]+", " ", normalized)
+    return re.sub(r"\s+", " ", normalized).strip()
 
 
 def _contains_skill(text: str, skill: str) -> bool:
-    return re.search(rf"(?<!\w){re.escape(skill)}(?!\w)", text.lower()) is not None
+    normalized = normalize_text(text)
+    normalized_skill = normalize_text(skill)
+    return re.search(rf"(?<!\w){re.escape(normalized_skill)}(?!\w)", normalized) is not None
 
 
 def extract_skills(text: str) -> list[str]:
-    found = {skill for skill in SKILL_LIBRARY if _contains_skill(text, skill)}
-    common_terms = Counter(token for token in _tokens(text) if token not in STOPWORDS)
-    for term, count in common_terms.most_common(18):
-        if count >= 2 and len(term) > 3:
-            found.add(term)
+    normalized = normalize_text(text)
+    found = {skill for skill in SKILL_LIBRARY if _contains_skill(normalized, skill)}
+    for phrase, skill in SKILL_ALIASES.items():
+        if _contains_skill(normalized, phrase):
+            found.add(skill)
+
+    # Generic internship descriptions often say "front-end technologies" instead of
+    # naming React/TypeScript. Infer expected capabilities without inventing nonsense tokens.
+    if "frontend" in found:
+        found.update({"javascript", "react", "html", "css"})
+    if "backend" in found:
+        found.update({"rest api"})
+    if "full-stack" in found:
+        found.update({"frontend", "backend", "javascript", "react", "rest api", "database design"})
+    if "database design" in found:
+        found.add("sql")
+    if "testing" in found:
+        found.add("debugging")
     return sorted(found)
 
 
