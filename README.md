@@ -1,134 +1,176 @@
-HireLens AI — AI-Powered Resume & Interview Analyzer
+# HireLens AI
 
-🚀 HireLens AI is a full-stack AI-powered platform that analyzes resumes against job descriptions to generate ATS-style scores, identify skill gaps, suggest personalized projects, and generate interview questions.
+HireLens AI is a full-stack resume and interview preparation platform that analyzes a resume against a job description, generates an ATS-style match score, detects missing skills, suggests project improvements, and creates interview questions.
 
-Built using FastAPI, React, SQLAlchemy, JWT Authentication, Docker, and Redis-ready infrastructure.
+## Live Demo
 
-✨ Features
-🔐 User authentication with JWT
-📄 Resume upload with PDF parsing using PyMuPDF
-🎯 ATS-style resume matching against job descriptions
-🧠 Skill gap detection and matched skill extraction
-💡 Personalized project suggestions
-🎤 AI-generated interview questions
-📊 Dashboard with analysis history
-📥 Downloadable Markdown reports
-🐳 Docker Compose support
-⚡ PostgreSQL + Redis-ready infrastructure
-✅ GitHub Actions CI setup
-🛠️ Tech Stack
-Frontend
-React
-TypeScript
-Tailwind CSS
-Vite
-Backend
-FastAPI
-SQLAlchemy
-JWT Authentication
-PyMuPDF
-Database & Infrastructure
-SQLite (local development)
-PostgreSQL (production-ready)
-Redis (caching & future rate-limiting support)
-DevOps
-Docker & Docker Compose
-GitHub Actions CI/CD
-📂 Project Structure
+- Frontend: [https://hire-lens-ai-resume-analyzer.vercel.app](https://hire-lens-ai-resume-analyzer.vercel.app)
+- Backend API: [https://hirelens-ai-resume-analyzer.onrender.com/docs](https://hirelens-ai-resume-analyzer.onrender.com/docs)
+
+## Project Demo
+
+https://github.com/245623733333/HireLens-AI-resume-analyzer/assets/hirelens-demo.mp4
+
+If the video does not preview on GitHub, open the file directly from the repository:
+
+[assets/hirelens-demo.mp4](assets/hirelens-demo.mp4)
+
+## Features
+
+- JWT-based signup and login
+- Resume upload as PDF
+- Resume text extraction using PyMuPDF
+- Job description input and matching
+- ATS-style resume score
+- Matched skills and missing skills detection
+- Personalized project improvement suggestions
+- Interview question generation
+- Dashboard with previous analyses
+- Downloadable Markdown report
+- Docker-based local setup
+- GitHub Actions CI workflow
+- Public deployment with Vercel, Render, and Supabase PostgreSQL
+
+## Tech Stack
+
+**Frontend:** React, TypeScript, Tailwind CSS, Vite
+
+**Backend:** FastAPI, SQLAlchemy, JWT Authentication, PyMuPDF, Pydantic
+
+**Database:** SQLite for local development, PostgreSQL for production
+
+**DevOps:** Docker, Docker Compose, GitHub Actions, Vercel, Render
+
+## Architecture
+
+```text
+React Frontend
+    |
+    v
+FastAPI Backend
+    |
+    |-- JWT Authentication
+    |-- PDF Resume Parser
+    |-- Resume and Job Matching Engine
+    |-- Report Generator
+    |
+    v
+PostgreSQL Database
+```
+
+## Project Structure
+
+```text
 HireLens-AI/
-│
-├── api/                  # FastAPI backend
-├── frontend/             # React frontend
-├── docs/                 # Deployment guides
-├── docker-compose.yml
-├── .github/workflows/    # CI pipelines
-└── README.md
-⚙️ Local Setup
-1️⃣ Backend Setup
+|-- api/                  # FastAPI backend
+|-- frontend/             # React frontend
+|-- docs/                 # Architecture and deployment notes
+|-- assets/               # Demo video and media assets
+|-- docker-compose.yml
+|-- render.yaml
+|-- vercel.json
+`-- README.md
+```
+
+## Local Setup
+
+### Backend
+
+```bash
 cd api
-
 python -m venv .venv
-Activate Virtual Environment
-Windows
+```
+
+Windows:
+
+```bash
 .venv\Scripts\activate
-macOS/Linux
+```
+
+macOS/Linux:
+
+```bash
 source .venv/bin/activate
-Install Dependencies
+```
+
+Install dependencies and run:
+
+```bash
 pip install -r requirements.txt
-Environment Setup
-copy .env.example .env
-Run Backend
 uvicorn app.main:app --reload --port 8000
+```
 
-Backend API Docs:
+Backend API docs:
 
+```text
 http://localhost:8000/docs
-2️⃣ Frontend Setup
-cd frontend
+```
 
+### Frontend
+
+```bash
+cd frontend
 npm install
 npm run dev
+```
 
 Frontend URL:
 
+```text
 http://localhost:5173
-🐳 Docker Setup
+```
 
-Run the complete application using Docker Compose:
+## Docker Setup
 
+```bash
 docker compose up --build
-Services
-Service	URL
-Frontend	http://localhost:5173
+```
 
-Backend API	http://localhost:8000/docs
-🌍 Deployment
+Services:
 
-Production deployment instructions are available in:
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8000/docs |
 
-docs/DEPLOYMENT.md
+## Deployment
 
-Recommended Platforms:
+The project is deployed using:
 
-Frontend: Vercel
-Backend: Render / Railway
-Database: Hosted PostgreSQL
-Cache: Redis Cloud
-📈 Portfolio Highlight
+- Vercel for the React frontend
+- Render for the FastAPI backend
+- Supabase PostgreSQL for the production database
 
-Built a production-ready AI resume analysis platform using FastAPI, React, SQLAlchemy/PostgreSQL, Redis-ready infrastructure, Docker, and JWT authentication.
+Deployment notes are available in:
 
-Core Functionalities
-Resume PDF parsing
-ATS-style resume scoring
-Skill gap analysis
-Personalized project recommendations
-AI interview question generation
-Dashboard history tracking
-Downloadable reports
-🚀 Future Improvements
-🤖 OpenAI / Hugging Face LLM integration
-🔎 Embeddings + Vector Search (RAG)
-🧵 Async background workers
-📊 Admin analytics dashboard
-🛡️ Redis-backed rate limiting
-🎥 AI-powered mock interview evaluation
-🧪 CI/CD
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+
+## Portfolio Highlight
+
+Built a full-stack AI resume analysis platform using FastAPI, React, TypeScript, Tailwind CSS, SQLAlchemy, PostgreSQL, Docker, JWT authentication, Render, and Vercel. The platform extracts resume text from PDFs, compares it against job descriptions, generates ATS-style scores, identifies skill gaps, suggests project improvements, creates interview questions, stores analysis history, and provides downloadable reports.
+
+## Future Improvements
+
+- OpenAI or Hugging Face LLM integration
+- Embeddings and vector search for RAG-based answer evaluation
+- Mock interview mode
+- Background task queue for long-running analysis jobs
+- Redis-backed rate limiting
+- Admin analytics dashboard
+- More advanced scoring with resume section detection
+
+## CI/CD
 
 GitHub Actions automatically:
 
-Runs backend tests
-Builds frontend
-Validates project integrity
+- Runs backend tests
+- Builds the frontend
+- Validates the project on every push or pull request
 
-Located in:
+Workflow location:
 
-.github/workflows/
-🤝 Contributing
+[.github/workflows/ci.yml](.github/workflows/ci.yml)
 
-Contributions are welcome!
-
-Fork → Create Branch → Commit → Push → Pull Request
-📄 License
+## License
 
 This project is licensed under the MIT License.
