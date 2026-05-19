@@ -9,11 +9,7 @@ HireLens AI is a full-stack resume and interview preparation platform that analy
 
 ## Project Demo
 
-https://github.com/245623733333/HireLens-AI-resume-analyzer/assets/hirelens-demo.mp4
-
-If the video does not preview on GitHub, open the file directly from the repository:
-
-[assets/hirelens-demo.mp4](assets/hirelens-demo.mp4)
+[Watch the project demo video](https://drive.google.com/file/d/1opwhzXDrHb7dxppMbo3lhAIGThZH3e67/view?usp=sharing)
 
 ## Features
 
