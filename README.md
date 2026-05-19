@@ -113,11 +113,6 @@ Downloadable reports
 📊 Admin analytics dashboard
 🛡️ Redis-backed rate limiting
 🎥 AI-powered mock interview evaluation
-📸 Screenshots
-
-Add application screenshots here
-
-screenshots/
 🧪 CI/CD
 
 GitHub Actions automatically:
